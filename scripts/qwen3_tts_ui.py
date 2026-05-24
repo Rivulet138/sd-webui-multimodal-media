@@ -48,25 +48,26 @@ def send_audio_to_storyboard(audio_path, description=""):
         # 获取分镜数据目录 - 使用多种方法确保路径正确
         current_file = Path(__file__).resolve()
         
-        # 方法 1: 通过 workspace 根目录构建
-        workspace_root = current_file.parent.parent.parent
-        data_dir = workspace_root / "sd-webui-MultiModal" / "scripts" / "storyboard_data"
+        # Send generated audio to the installed Storyboard Assistant extension.
+        extensions_root = current_file.parent.parent.parent
+        storyboard_dir = extensions_root / "sd-webui-Storyboard-Assistant"
+        data_dir = storyboard_dir / "scripts" / "storyboard_data"
         
         # 调试信息
         print(f"\n[调试] 当前文件：{current_file}")
-        print(f"[调试] workspace_root: {workspace_root}")
-        print(f"[调试] workspace_root 存在：{workspace_root.exists()}")
-        print(f"[调试] 目标数据目录 (方法 1): {data_dir}")
+        print(f"[调试] extensions_root: {extensions_root}")
+        print(f"[调试] extensions_root 存在：{extensions_root.exists()}")
+        print(f"[调试] 目标数据目录: {data_dir}")
         
         # 验证关键目录是否存在
-        multimodal_dir = workspace_root / "sd-webui-MultiModal"
-        scripts_dir = multimodal_dir / "scripts"
+        multimodal_dir = storyboard_dir
+        scripts_dir = storyboard_dir / "scripts"
         
-        print(f"[调试] MultiModal 目录：{multimodal_dir}, 存在：{multimodal_dir.exists()}")
+        print(f"[调试] Storyboard Assistant 目录：{multimodal_dir}, 存在：{multimodal_dir.exists()}")
         print(f"[调试] scripts 目录：{scripts_dir}, 存在：{scripts_dir.exists()}")
         
         if not multimodal_dir.exists():
-            raise FileNotFoundError(f"❌ sd-webui-MultiModal 扩展目录不存在：{multimodal_dir}\n请确保已安装该扩展")
+            raise FileNotFoundError(f"❌ sd-webui-Storyboard-Assistant 扩展目录不存在：{multimodal_dir}\n请确保已安装该扩展")
         
         if not scripts_dir.exists():
             raise FileNotFoundError(f"❌ scripts 目录不存在：{scripts_dir}")
